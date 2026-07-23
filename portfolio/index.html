@@ -1,816 +1,741 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-mode="site">
 <head>
-  <meta charset="UTF-8" />
-  <title>Sumit Kumar – Software Engineer | Linux Kernel · Systems Programming</title>
-  <meta name="description" content="Software engineer specializing in Linux kernel PCIe drivers, systems programming, and backend engineering. Currently at Qualcomm." />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#1f3a5f" />
-
-  <!-- Bootstrap (layout only) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #f9fafb;
-      --fg: #111827;
-      --fg-soft: #374151;
-      --muted: #6b7280;
-      --accent: #1f3a5f;
-      --accent-soft: #e6edf5;
-      --border: #e5e7eb;
-      --card: #ffffff;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b0f14;
-      --fg: #e5e7eb;
-      --fg-soft: #cbd5e1;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --accent-soft: #0f172a;
-      --border: #1f2933;
-      --card: #0f172a;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.7;
-    }
-
-    main { max-width: 980px; }
-
-    h1, h2, h3 {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    h1 { font-size: 2.5rem; letter-spacing: -0.02em; }
-    h2 { font-size: 1.5rem; margin-bottom: 1.2rem; font-weight: 700; }
-    h3 { font-size: 1.1rem; font-weight: 650; }
-
-    p { color: var(--fg-soft); margin-bottom: 0.6rem; }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-    }
-
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-    }
-
-    .nav-logo {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      gap: 2rem;
-      margin: 0;
-      padding: 0;
-      align-items: center;
-    }
-
-    .nav-menu a {
-      color: var(--fg-soft);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.3s ease;
-    }
-
-    .nav-menu a:hover {
-      color: var(--accent);
-    }
-
-    .nav-menu a.active {
-      color: var(--accent);
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 0.25rem;
-    }
-
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-    }
-
-    .nav-toggle span {
-      width: 25px;
-      height: 2px;
-      background: var(--fg);
-      transition: all 0.3s ease;
-    }
-
-    @media (max-width: 768px) {
-      .nav-toggle {
-        display: flex;
-      }
-
-      .nav-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: var(--card);
-        border-bottom: 1px solid var(--border);
-        padding: 1rem;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease;
-      }
-
-      .nav-menu.active {
-        max-height: 400px;
-      }
-
-      .nav-menu li {
-        border-bottom: 1px solid var(--border);
-        padding: 0.75rem 0;
-      }
-
-      .nav-menu li:last-child {
-        border-bottom: none;
-      }
-
-      .nav-menu a {
-        display: block;
-        padding: 0.5rem 0;
-      }
-
-      .nav-menu a.active {
-        border-bottom: none;
-        color: var(--accent);
-      }
-    }
-
-    .theme-toggle {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--fg);
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-    header.hero {
-      background: linear-gradient(135deg, var(--accent) 0%, rgba(31, 58, 95, 0.8) 100%);
-      color: white;
-      border-radius: 16px;
-      padding: 3rem;
-      margin-bottom: 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header.hero::before {
-      content: "";
-      position: absolute;
-      top: -40%;
-      right: -10%;
-      width: 400px;
-      height: 400px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 50%;
-    }
-
-    header.hero .row { position: relative; z-index: 1; }
-
-    header.hero h1 {
-      color: white;
-      margin-bottom: 0.4rem;
-    }
-
-    .hero-role {
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 1rem;
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-    header.hero p {
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1.05rem;
-      line-height: 1.8;
-    }
-
-    .hero img {
-      width: 140px;
-      height: 140px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s ease;
-    }
-
-    header.hero img:hover {
-      transform: scale(1.05);
-    }
-
-    /* SECTIONS */
-    section {
-      margin-bottom: 4rem;
-      padding-left: 1.25rem;
-      position: relative;
-    }
-
-    section::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.3rem;
-      width: 3px;
-      height: 100%;
-      background: var(--accent-soft);
-    }
-
-    .section-subtitle {
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    /* TIMELINE */
-    .timeline {
-      border-left: 2px solid var(--accent-soft);
-      padding-left: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .timeline-item {
-      margin-bottom: 2.5rem;
-      position: relative;
-      padding: 1.25rem;
-      background: var(--card);
-      border-radius: 10px;
-      border-left: 3px solid var(--accent);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .timeline-item:hover {
-      transform: translateX(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -1.65rem;
-      top: 1.75rem;
-      width: 12px;
-      height: 12px;
-      background: var(--accent);
-      border-radius: 50%;
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 3px var(--accent);
-    }
-
-    .timeline-date {
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    ul { padding-left: 1.2rem; }
-    li { color: var(--fg-soft); margin-bottom: 0.35rem; }
-
-    /* SKILLS */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-
-    .skill-badge {
-      background: transparent;
-      color: var(--fg-soft);
-      padding: 0;
-      font-size: 0.95rem;
-      border: none;
-      border-radius: 0;
-      display: inline;
-    }
-
-    .skill-badge::after {
-      content: ", ";
-    }
-
-    .skill-badge:last-child::after {
-      content: "";
-    }
-
-    /* PROJECTS */
-    article {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      transition: all 0.3s ease;
-    }
-
-    article:hover {
-      border-color: var(--accent);
-      box-shadow: 0 4px 16px rgba(31, 58, 95, 0.1);
-      transform: translateY(-4px);
-    }
-
-    article h3 {
-      margin-bottom: 0.5rem;
-      margin-top: 0;
-    }
-
-    article a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 600;
-    }
-
-    article a::after {
-      content: "↗";
-      font-size: 1.1em;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .social-links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 8px;
-      transition: all 0.3s ease;
-      font-weight: bold;
-    }
-
-    .social-links a:hover {
-      background: var(--accent);
-      color: white;
-      transform: translateY(-3px);
-    }
-
-    /* CTA SECTION */
-    .cta-section {
-      background: linear-gradient(135deg, var(--accent) 0%, rgba(31, 58, 95, 0.8) 100%);
-      color: white;
-      border-radius: 12px;
-      padding: 2.5rem;
-      text-align: center;
-      margin: 4rem 0;
-    }
-
-    .cta-section h2 {
-      color: white;
-      margin-bottom: 1rem;
-    }
-
-    .cta-section a {
-      display: inline-block;
-      background: white;
-      color: var(--accent);
-      padding: 0.75rem 2rem;
-      border-radius: 8px;
-      font-weight: 700;
-      margin-top: 1rem;
-      transition: all 0.3s ease;
-    }
-
-    .cta-section a:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-      text-decoration: none;
-    }
-
-    /* UPSTREAM CONTRIBUTIONS */
-    .upstream-list {
-      list-style: none;
-      padding: 0;
-      margin-top: 1.5rem;
-    }
-
-    .upstream-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      background: var(--card);
-      transition: all 0.3s ease;
-    }
-
-    .upstream-item:hover {
-      border-color: var(--accent);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .upstream-content {
-      flex: 1;
-    }
-
-    .upstream-item a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-
-    .upstream-item a:hover {
-      text-decoration: underline;
-    }
-
-    .upstream-description {
-      font-size: 0.8rem;
-      color: var(--fg-soft);
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .status-badge {
-      display: inline-block;
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .status-merged {
-      background: rgba(34, 197, 94, 0.15);
-      color: #15803d;
-    }
-
-    [data-theme="dark"] .status-merged {
-      background: rgba(34, 197, 94, 0.2);
-      color: #86efac;
-    }
-
-    .status-inprogress {
-      background: rgba(59, 130, 246, 0.15);
-      color: #1e40af;
-    }
-
-    [data-theme="dark"] .status-inprogress {
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sumit Kumar — Linux Kernel Engineer</title>
+<meta name="description" content="Linux kernel engineer specializing in PCIe, DMA, and MHI drivers for AI accelerator systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --maxw: 1200px;
+    --radius: 3px;
+  }
+
+  html[data-theme="light"]{
+    --bg: #FBFAF7;
+    --bg-raised: #F3F1EC;
+    --fg: #1A1917;
+    --fg-soft: #4A4844;
+    --muted: #8A8780;
+    --rule: #E4E1D9;
+    --accent: #A64B2A;
+    --accent-soft: #F1E4DC;
+    --link: #7A3D22;
+    --focus: #A64B2A;
+  }
+
+  html[data-theme="dark"]{
+    --bg: #14140F;
+    --bg-raised: #1C1C16;
+    --fg: #E9E7DF;
+    --fg-soft: #B8B5AA;
+    --muted: #77746A;
+    --rule: #2C2B24;
+    --accent: #E08857;
+    --accent-soft: #2A2019;
+    --link: #E9A87C;
+    --focus: #E08857;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s ease, color .25s ease;
+  }
+  ::selection{ background: var(--accent-soft); color: var(--fg); }
+  a{ color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover{ text-decoration-thickness: 2px; }
+  :focus-visible{ outline: 2px solid var(--focus); outline-offset: 3px; }
+
+  button{ font-family: var(--mono); cursor: pointer; }
+
+  /* ---------- NAV ---------- */
+  nav.topnav{
+    position: sticky; top:0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 12px;
+  }
+  .nav-inner .brand{
+    font-family: var(--mono); font-weight:600; font-size: 14px;
+    letter-spacing: 0.02em; color: var(--fg);
+    text-decoration:none;
+  }
+  .nav-links{ display:flex; gap: 20px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-family: var(--mono); font-size: 13px; color: var(--fg-soft);
+    text-decoration:none; letter-spacing: 0.01em;
+  }
+  .nav-links a:hover{ color: var(--accent); }
+  .nav-controls{ display:flex; align-items:center; gap:8px; }
+  .icon-btn{
+    background:transparent; border:1px solid var(--rule); color: var(--fg-soft);
+    width: 32px; height:32px; border-radius: var(--radius);
+    display:flex; align-items:center; justify-content:center; font-size: 14px;
+  }
+  .icon-btn:hover{ border-color: var(--accent); color: var(--accent); }
+  .term-toggle{
+    background:transparent; border:1px solid var(--rule); color: var(--fg-soft);
+    font-size: 12px; padding: 7px 12px; border-radius: var(--radius);
+    white-space: nowrap;
+  }
+  .term-toggle:hover{ border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 600px){
+    .nav-links{ display:none; }
+  }
+  @media (max-width: 600px){
+    header.hero{ flex-direction: column-reverse; }
+    .hero-photo{ width: 96px; height: 96px; }
+  }
+
+  /* ---------- MAIN CONTENT ---------- */
+  main.site{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px 100px; }
+
+ header.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:48px;
+}
+
+.hero-text{
+    flex:1;
+    min-width:0;
+}
+
+.hero-photo{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:50%;
+    border:1px solid var(--rule);
+    flex-shrink:0;
+    align-self:center;
+    transform: translateY(-4px);
+}
+  .eyebrow{
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px;
+  }
+  h1.name{ font-size: 40px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.role{ font-family: var(--mono); font-size: 14px; color: var(--fg-soft); margin: 0 0 26px; }
+  p.bio{ font-size: 17px; color: var(--fg-soft); max-width: 58ch; margin: 0 0 6px; }
+
+  .quicklinks{ margin-top: 22px; display:flex; gap:18px; flex-wrap: wrap; }
+  .quicklinks a{ font-family: var(--mono); font-size: 13px; }
+
+  section.section{ padding: 44px 0; border-top: 1px solid var(--rule); }
+  section.section:first-of-type{ border-top: none; }
+  h2.stitle{
+    font-family: var(--mono); font-size: 13px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted); margin: 0 0 26px;
+  }
+
+  .entry{ margin-bottom: 30px; }
+  .entry:last-child{ margin-bottom: 0; }
+  .entry-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap: 16px; margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .entry-title{ font-weight: 600; font-size: 17px; }
+  .entry-org{ color: var(--fg-soft); font-weight: 400; }
+  .entry-date{ font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+  ul.bullets{ margin: 8px 0 0; padding-left: 20px; color: var(--fg-soft); }
+  ul.bullets li{ margin-bottom: 6px; }
+  ul.bullets li::marker{ color: var(--accent); }
+
+  .proj-grid{ display:grid; gap: 22px; }
+  .proj{ padding: 16px 18px; background: var(--bg-raised); border-radius: var(--radius); border: 1px solid var(--rule); }
+  .proj-title{ font-weight: 600; margin-bottom: 4px; }
+  .proj-title a{ text-decoration: none; }
+  .proj-title a:hover{ text-decoration: underline; }
+  .proj-desc{ color: var(--fg-soft); font-size: 15.5px; margin-bottom: 6px; }
+  .proj-tech{ font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+  .up-list{ display:flex; flex-direction: column; gap: 12px; }
+  .up-item{
+    display:flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid var(--rule);
+  }
+  .up-item:last-child{ border-bottom: none; }
+  .up-main a{ font-weight: 600; text-decoration:none; }
+  .up-main a:hover{ text-decoration: underline; }
+  .up-desc{ color: var(--fg-soft); font-size: 14.5px; margin-top: 3px; }
+  .badge{
+    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 20px;
+    white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .badge.merged{ background: color-mix(in srgb, #4C9A5A 18%, transparent); color: #4C9A5A; }
+  .badge.review{ background: var(--accent-soft); color: var(--accent); }
+
+  .skills-line{ color: var(--fg-soft); font-size: 15.5px; }
+  .skills-line strong{ color: var(--fg); font-weight: 600; }
+  .skills-line{ margin-bottom: 10px; }
+
+  footer.site-footer{
+    max-width: var(--maxw); margin: 0 auto; padding: 40px 24px 60px;
+    color: var(--muted); font-family: var(--mono); font-size: 12.5px;
+    display:flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  /* ---------- TERMINAL ---------- */
+  html[data-mode="terminal"] body{ background:#0B0D0C; }
+  main.terminal-wrap{ display:none; }
+  html[data-mode="terminal"] main.terminal-wrap{ display:block; }
+  html[data-mode="terminal"] main.site{ display:none; }
+  html[data-mode="terminal"] nav.topnav{ background: #0B0D0C; border-bottom: 1px solid #22261F; }
+  html[data-mode="terminal"] .nav-links{ display:none; }
+  html[data-mode="terminal"] .icon-btn{ display:none; }
+
+  main.terminal-wrap{
+    max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px;
+    font-family: var(--mono); color: #C7D1C4; font-size: 14px;
+  }
+  #termOutput{ white-space: pre-wrap; word-break: break-word; padding-bottom: 10px; }
+  .t-line{ margin: 0 0 4px; }
+  .t-cmd{ color: #E9E7DF; }
+  .t-cmd .prompt-seg{ color: #6FCF7B; }
+  .t-cmd .prompt-path{ color: #6FA8DC; }
+  .t-dim{ color: #6B7268; }
+  .t-accent{ color: #E08857; }
+  .t-green{ color: #6FCF7B; }
+  .t-blue{ color: #6FA8DC; }
+  .t-bold{ font-weight: 700; }
+  .t-err{ color: #E06868; }
+
+  .term-inputline{ display:flex; align-items: center; gap: 8px; }
+  .term-inputline .prompt-seg{ color:#6FCF7B; }
+  .term-inputline .prompt-path{ color:#6FA8DC; }
+  #termInput{
+    flex:1; background: transparent; border: none; outline: none;
+    color: #E9E7DF; font-family: var(--mono); font-size: 14px;
+  }
+  .term-boot{ color: #6B7268; margin-bottom: 14px; font-size: 13px; }
+  a.tlink{ color: #6FA8DC; }
+</style>
 </head>
-
 <body>
 
-<nav>
-  <div class="container">
-    <div class="nav-container">
-      <div class="nav-logo">SK</div>
-      <button class="nav-toggle" id="navToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#upstream" class="nav-link">Upstream</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="mailto:sumitkumar.sk.tech@gmail.com" class="nav-link">Email</a></li>
-        <li><a href="https://github.com/sk1802" target="_blank" class="nav-link">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/sumit-kumar-06b022213/" target="_blank" class="nav-link">LinkedIn</a></li>
-        <li><button id="themeToggle" class="theme-toggle">🌙</button></li>
-      </ul>
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">SUMIT KUMAR</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#upstream">Upstream</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+      <button class="term-toggle" id="termToggleBtn">git checkout terminal</button>
     </div>
   </div>
 </nav>
 
-<main class="container mt-5">
-
-  <!-- HERO -->
+<main class="site" id="top">
   <header class="hero">
-    <div class="row align-items-center g-4">
-      <div class="col-md-auto text-center">
-        <img src="profile.png" alt="Sumit Kumar">
-      </div>
-      <div class="col">
-        <div class="section-subtitle">Software Engineer</div>
-        <h1>Sumit Kumar</h1>
-        <div class="hero-role">
-          Linux Kernel · PCIe Drivers · Systems Programming
-        </div>
-        <p>
-          Currently at Qualcomm building Linux kernel infrastructure and PCIe drivers.
-          Passionate about systems programming, OS fundamentals, and production-quality code.
+    <div class="hero-text">
+        <div class="eyebrow">Linux Kernel Engineer</div>
+        <h1 class="name">Sumit Kumar</h1>
+        <p class="role">PCIe · DMA · MHI · AI Accelerator Systems — Qualcomm</p>
+
+        <p class="bio">
+            I build and upstream Linux kernel drivers for PCIe-connected AI accelerator hardware —
+            endpoint drivers, DMA subsystems, and multi-device orchestration across
+            24-accelerator production nodes. Three patches merged into mainline Linux;
+            more in active review.
         </p>
-      </div>
+
+        <div class="quicklinks">
+            <a href="mailto:sumitkumar.sk.tech@gmail.com">Email</a>
+            <a href="https://github.com/sk1802" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/sumit-kumar-06b022213/" target="_blank">LinkedIn</a>
+        </div>
     </div>
-  </header>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-subtitle">Career</div>
-    <h2>Experience</h2>
+    <img src="profile.png" alt="Sumit Kumar" class="hero-photo">
+</header>
 
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">Dec 2025 – Present</div>
-        <h3>Software Engineer — Qualcomm</h3>
-        <p style="margin-bottom: 0.75rem; color: var(--muted); font-size: 0.95rem;">Hyderabad, India</p>
-        <ul>
-          <li>Linux kernel PCIe driver development for next-gen SoCs.</li>
-          <li>Low-level synchronization, DMA, and hardware–software integration.</li>
-          <li>Performance profiling and subsystem optimization.</li>
-        </ul>
+  <section class="section" id="experience">
+    <h2 class="stitle">Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div><span class="entry-title">Software Engineer</span> <span class="entry-org">— Qualcomm</span></div>
+        <div class="entry-date">Dec 2025 – Present</div>
       </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">Jul 2024 – Nov 2025</div>
-        <h3>Associate Software Engineer — Qualcomm</h3>
-        <p style="margin-bottom: 0.75rem; color: var(--muted); font-size: 0.95rem;">Hyderabad, India</p>
-        <ul>
-          <li>Driver validation, debugging, and code reviews.</li>
-          <li>Mainline kernel contributions.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">2022 – 2024</div>
-        <h3>Teaching Assistant — IIIT Delhi</h3>
-        <p style="margin-bottom: 0.75rem; color: var(--muted); font-size: 0.95rem;">New Delhi, India</p>
-        <ul>
-          <li>Instructed Computer Architecture and Programming courses.</li>
-          <li>Mentored 150+ students on systems fundamentals.</li>
-        </ul>
-      </div>
+      <ul class="bullets">
+        <li>Authored <em>dmaengine_prep_batch_sg_dma()</em>, a new Linux DMA Engine API for batched scatter-gather transfers; upstream, under review.</li>
+        <li>Cut DMA interrupt overhead on production <a href="https://www.qualcomm.com/news/onq/2026/06/qualcomm-dragonfly-ai-data-center-brand" target="_blank" rel="noopener">Dragonfly</a> silicon by redesigning the transfer path around Synopsys DesignWare eDMA linked-list mode.</li>
+        <li>Designed the PCIe endpoint driver for hardware diagnostics and telemetry across 24-accelerator production nodes.</li>
+        <li>Building SR-IOV and SMMU support for AI accelerator hardware for isolation</li>
+      </ul>
     </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-subtitle">Expertise</div>
-    <h2>Technical Skills</h2>
-    
-    <div style="margin-top: 1rem; line-height: 1.8;">
-      <p style="margin-bottom: 0.4rem;"><strong>Languages:</strong> <span class="skills-grid"><span class="skill-badge">C</span><span class="skill-badge">C++</span><span class="skill-badge">Python</span><span class="skill-badge">JavaScript</span><span class="skill-badge">Bash</span></span></p>
+    <div class="entry">
+      <div class="entry-head">
+        <div><span class="entry-title">Associate Software Engineer</span> <span class="entry-org">— Qualcomm</span></div>
+        <div class="entry-date">Jul 2024 – Nov 2025</div>
+      </div>
+      <ul class="bullets">
+        <li>Fixed three upstream MHI subsystem bugs — a transfer-path race condition, chained-transfer handling, and a reset-worker deadlock — all merged to mainline.</li>
+        <li>Debugged PCIe link training and power-state transition issues across generations during production bring-up.</li>
+        <li>Brought up a new chipset on Linux-next: kernel config, firmware integration, full build pipeline.</li>
+      </ul>
+    </div>
 
-      <p style="margin-top: 1rem; margin-bottom: 0.4rem;"><strong>Systems & Kernel:</strong> <span class="skills-grid"><span class="skill-badge">Linux Kernel</span><span class="skill-badge">PCIe</span><span class="skill-badge">Device Drivers</span><span class="skill-badge">x86/ARM</span><span class="skill-badge">Embedded Systems</span><span class="skill-badge">DMA & IRQ</span></span></p>
-
-      <p style="margin-top: 1rem; margin-bottom: 0.4rem;"><strong>Platforms & Tools:</strong> <span class="skills-grid"><span class="skill-badge">Git</span><span class="skill-badge">Django</span><span class="skill-badge">PostgreSQL</span><span class="skill-badge">Docker</span></span></p>
+    <div class="entry">
+      <div class="entry-head">
+        <div><span class="entry-title">Software Engineering Intern</span> <span class="entry-org">— Qualcomm</span></div>
+        <div class="entry-date">Summer 2023</div>
+      </div>
+      <ul class="bullets">
+        <li>Built an ML-based kernel crash-signature system (Random Forest + KNN) that automated log pattern recognition for the USB debugging team.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-subtitle">Portfolio</div>
-    <h2>Featured Projects</h2>
-
-    <article>
-      <h3>Linux PCIe Driver Infrastructure</h3>
-      <p>Core kernel driver development focused on PCIe endpoint and root complex management, DMA handling, and performance optimization for production SoCs.</p>
-      <p style="font-size: 0.85rem; color: var(--muted);"><strong>Tech:</strong> C, Linux Kernel, PCIe Spec, x86/ARM</p>
-    </article>
-
-    <article>
-      <h3>RISC-V ISA Assembler & Simulator</h3>
-      <p>Custom assembler and cycle-accurate simulator for the RISC-V instruction set with support for extensions and debugging utilities.</p>
-      <p style="font-size: 0.85rem; color: var(--muted);"><strong>Tech:</strong> C++, RISC-V ISA</p>
-    </article>
-
-    <article>
-      <h3>
-        <a href="https://federatedhealthplatform.tavlab.iiitd.edu.in/home" target="_blank">
-          Federated Health Platform (IFHP)
-        </a>
-      </h3>
-      <p>Maintainer of production federated learning platform with model zoo, dashboards, and collaborative features for healthcare research.</p>
-      <p style="font-size: 0.85rem; color: var(--muted);"><strong>Tech:</strong> MERN, PyTorch, FastAPI</p>
-    </article>
-
-    <article>
-      <h3>
-        <a href="https://fms.fh.iiitd.edu.in/" target="_blank">
-          Facility Management System
-        </a>
-      </h3>
-      <p>Production backend system powering campus facility workflows, requisition management, and asset tracking across 5000+ daily users.</p>
-      <p style="font-size: 0.85rem; color: var(--muted);"><strong>Tech:</strong> Django, PostgreSQL, REST APIs</p>
-    </article>
-
-    <article>
-      <h3>
-        <a href="https://pypi.org/project/msa-toolbox/" target="_blank">
-          MSA Toolbox
-        </a>
-      </h3>
-      <p>Python GUI toolkit for adversarial machine learning evaluation with integrated attack and defense mechanisms.</p>
-      <p style="font-size: 0.85rem; color: var(--muted);"><strong>Tech:</strong> Python, PyQt, scikit-learn</p>
-    </article>
-
-    <article>
-      <h3>Dynamic QR Code System</h3>
-      <p>Smart QR system enabling link updates without regeneration—useful for campaigns and temporary URLs.</p>
-      <p style="font-size: 0.85rem; color: var(--muted);"><strong>Tech:</strong> Node.js, Redis</p>
-    </article>
+  <section class="section" id="skills">
+    <h2 class="stitle">Skills</h2>
+    <p class="skills-line"><strong>Kernel & Drivers —</strong> Linux internals, PCIe endpoint/RC drivers, DMA engine (dmaengine), MHI protocol, IRQ handling, device tree, IOMMU/SMMU</p>
+    <p class="skills-line"><strong>PCIe / DMA —</strong> link training, TLP/DLLP, BAR mechanics, MSI/MSI-X, Synopsys DesignWare eDMA, linked-list & scatter-gather DMA, SR-IOV</p>
+    <p class="skills-line"><strong>Debugging —</strong> ftrace, gdb, KGDB, kdump, perf, assembly-level profiling, syzkaller, KASAN</p>
+    <p class="skills-line"><strong>Languages —</strong> C, C++, Python, Bash, Assembly (ARM/x86/RISC-V)</p>
+    <p class="skills-line"><strong>Workflow —</strong> Git, Yocto/BitBake, LKML patch review (lore, patchwork, git-send-email)</p>
   </section>
 
-  <!--Upstream Work-->
-  <!-- UPSTREAM CONTRIBUTIONS -->
-  <section id="upstream">
-    <div class="section-subtitle">Open Source</div>
-    <h2>Upstream Contributions</h2>
-    
-    <ul class="upstream-list">
-      <li class="upstream-item">
-        <div class="upstream-content">
-          <a href="https://lore.kernel.org/mhi/20250409-rp_fix-v1-1-8cf1fa22ed28@quicinc.com/" target="_blank">bus: mhi: host: Fix read pointer race condition in channel transfers</a>
-          <p class="upstream-description">Fixes a critical race condition where read pointer updates in MHI channel transfers could cause data corruption during concurrent operations. Ensures atomic updates to prevent reading stale data.</p>
-        </div>
-        <span class="status-badge status-merged">Merged</span>
-      </li>
-      <li class="upstream-item">
-        <div class="upstream-content">
-          <a href="https://lore.kernel.org/mhi/20250910-final_chained-v3-1-ec77c9d88ace@oss.qualcomm.com/" target="_blank">bus: mhi: ep: Fix chained transfer handling in read path</a>
-          <p class="upstream-description">Fixes incorrect handling of chained DMA transfers in the MHI endpoint read path. Properly chains multiple buffers and correctly propagates completion status for multi-segment transfers.</p>
-        </div>
-        <span class="status-badge status-merged">Merged</span>
-      </li>
-      <li class="upstream-item">
-        <div class="upstream-content">
-          <a href="https://lore.kernel.org/mhi/20260203-reset_worker_deadlock-v1-0-7ed889b5bf19@oss.qualcomm.com/" target="_blank">bus: mhi: host: Fix reset worker synchronization deadlock</a>
-          <p class="upstream-description">Fixes synchronization issues in MHI device state management. Prevents deadlocks in reset worker by proper locking and ensuring state consistency across device transitions.</p>
-        </div>
-        <span class="status-badge status-merged">Merged</span>
-      </li>
-      <li class="upstream-item">
-        <div class="upstream-content">
-          <a href="https://lore.kernel.org/mhi/20260313-dma_multi_sg-v1-0-8fabb0d1a759@oss.qualcomm.com/" target="_blank">dmaengine: Add multi-scatter-gather DMA transfer support</a>
-          <p class="upstream-description">Enhances MHI DMA transfer capabilities with support for multi-scatter-gather operations. Improves performance and efficiency for complex buffer layouts and large-scale data transfers.</p>
-        </div>
-        <span class="status-badge status-inprogress">In Progress</span>
-      </li>
-      <li class="upstream-item">
-        <div class="upstream-content">
-          <a href="https://lore.kernel.org/linux-pci/20260105-dt-parser-v1-0-b11c63cb5e2c@oss.qualcomm.com/" target="_blank">PCI: qcom: Add device tree support for multi-port controllers</a>
-          <p class="upstream-description">Adds device tree parsing support for multi-port PCIe controllers. Enables specification of port configuration and topology in device tree bindings.</p>
-        </div>
-        <span class="status-badge status-inprogress">In Progress</span>
-      </li>
-      <li class="upstream-item">
-        <div class="upstream-content">
-          <a href="https://lore.kernel.org/mhi/20251104-loopback_mhi-v2-0-727a3fd9aa74@oss.qualcomm.com/" target="_blank">bus: mhi: Add loopback driver for MHI host and device testing</a>
-          <p class="upstream-description">Implements loopback drivers for testing MHI host and device implementations. Enables self-testing and validation of the entire MHI stack without hardware dependencies.</p>
-        </div>
-        <span class="status-badge status-inprogress">In Progress</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="section-subtitle">Background</div>
-    <h2>Education</h2>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">2020 – 2024</div>
-        <h3>B.Tech in Computer Science</h3>
-        <p style="color: var(--muted); margin-bottom: 0;">IIIT Delhi</p>
-        <p style="color: var(--muted); font-size: 0.9rem;">CGPA: 8.6/10</p>
+  <section class="section" id="projects">
+    <h2 class="stitle">Projects</h2>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="proj-title"><a href="https://sk1802.github.io/software_civilisation_atlas/" target="_blank" rel="noopener">Software Civilisation Atlas</a></div>
+        <div class="proj-desc">Maps GitHub repository similarity using semantic embeddings and dependency profiles.</div>
+        <div class="proj-tech">JavaScript · Semantic Vectors</div>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-date">2018 – 2019</div>
-        <h3>Senior Secondary</h3>
-        <p style="color: var(--muted);">CRPF Public School, Rohini · 94%</p>
+      <div class="proj">
+        <div class="proj-title">BioData Explorer</div>
+        <div class="proj-desc">Biomedical data-visualization tool built for a PhD researcher — lazy-loaded per study, cross-study filtering via REST.</div>
+        <div class="proj-tech">Flask · REST</div>
+      </div>
+      <div class="proj">
+        <div class="proj-title"><a href="https://pypi.org/project/msa-toolbox/" target="_blank" rel="noopener">MSA-Toolbox</a></div>
+        <div class="proj-desc">Open-source framework for simulating model-extraction attacks on hosted ML APIs, with GUI support.</div>
+        <div class="proj-tech">Python · PyTorch · scikit-learn</div>
+      </div>
+      <div class="proj">
+        <div class="proj-title"><a href="https://federatedhealthplatform.tavlab.iiitd.edu.in/home" target="_blank" rel="noopener">Federated Health Platform</a></div>
+        <div class="proj-desc">Maintainer of a production federated-learning platform with model zoo and research dashboards.</div>
+        <div class="proj-tech">MERN · PyTorch · FastAPI</div>
+      </div>
+      <div class="proj">
+        <div class="proj-title"><a href="https://fms.fh.iiitd.edu.in/" target="_blank" rel="noopener">Facility Management System</a></div>
+        <div class="proj-desc">Production backend for campus facility requisition and asset tracking, 5,000+ daily users.</div>
+        <div class="proj-tech">Django · PostgreSQL</div>
+      </div>
+      <div class="proj">
+        <div class="proj-title">RISC-V Assembler &amp; Simulator</div>
+        <div class="proj-desc">Cycle-accurate assembler and simulator for the RISC-V ISA, built from scratch with debugging facilities.</div>
+        <div class="proj-tech">C++</div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <h2>Open to collaborations</h2>
-    <p style="font-size: 1.05rem; margin-bottom: 0;">Looking to discuss systems design, kernel work, or interesting side projects?</p>
-    <a href="mailto:sumitkumar.sk.tech@gmail.com">Get in Touch</a>
+  <section class="section" id="upstream">
+    <h2 class="stitle">Upstream Contributions</h2>
+    <div class="up-list">
+      <div class="up-item">
+        <div class="up-main">
+          <a href="https://lore.kernel.org/mhi/20250409-rp_fix-v1-1-8cf1fa22ed28@quicinc.com/" target="_blank" rel="noopener">bus: mhi: host: Fix read pointer race condition</a>
+          <div class="up-desc">Atomic updates to prevent stale-data reads during concurrent channel transfers.</div>
+        </div>
+        <span class="badge merged">Merged</span>
+      </div>
+      <div class="up-item">
+        <div class="up-main">
+          <a href="https://lore.kernel.org/mhi/20250910-final_chained-v3-1-ec77c9d88ace@oss.qualcomm.com/" target="_blank" rel="noopener">bus: mhi: ep: Fix chained transfer handling</a>
+          <div class="up-desc">Corrected descriptor chaining and completion propagation for multi-segment transfers.</div>
+        </div>
+        <span class="badge merged">Merged</span>
+      </div>
+      <div class="up-item">
+        <div class="up-main">
+          <a href="https://lore.kernel.org/mhi/20260203-reset_worker_deadlock-v1-0-7ed889b5bf19@oss.qualcomm.com/" target="_blank" rel="noopener">bus: mhi: host: Fix reset worker deadlock</a>
+          <div class="up-desc">Resolved a locking dependency in the MHI endpoint reset path.</div>
+        </div>
+        <span class="badge merged">Merged</span>
+      </div>
+      <div class="up-item">
+        <div class="up-main">
+          <a href="https://lore.kernel.org/mhi/20260313-dma_multi_sg-v1-0-8fabb0d1a759@oss.qualcomm.com/" target="_blank" rel="noopener">dmaengine: Add multi-scatter-gather DMA support</a>
+          <div class="up-desc">Batched SG DMA API — the core of the 170x interrupt overhead reduction.</div>
+        </div>
+        <span class="badge review">In Review</span>
+      </div>
+      <div class="up-item">
+        <div class="up-main">
+          <a href="https://lore.kernel.org/linux-pci/20260105-dt-parser-v1-0-b11c63cb5e2c@oss.qualcomm.com/" target="_blank" rel="noopener">PCI: qcom: Add DT support for multi-port controllers</a>
+          <div class="up-desc">Device-tree parsing for independent multi-port Root Port configuration.</div>
+        </div>
+        <span class="badge review">In Review</span>
+      </div>
+      <div class="up-item">
+        <div class="up-main">
+          <a href="https://lore.kernel.org/mhi/20251104-loopback_mhi-v2-0-727a3fd9aa74@oss.qualcomm.com/" target="_blank" rel="noopener">bus: mhi: Add loopback driver for host/device testing</a>
+          <div class="up-desc">Self-testing and validation of the full MHI stack without hardware dependencies.</div>
+        </div>
+        <span class="badge review">In Review</span>
+      </div>
+    </div>
   </section>
 
+  <section class="section" id="education">
+    <h2 class="stitle">Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <div><span class="entry-title">B.Tech, Electronics &amp; Communication Engineering</span> <span class="entry-org">— IIIT Delhi</span></div>
+        <div class="entry-date">2020 – 2024</div>
+      </div>
+      <p class="skills-line" style="margin-top:4px">CGPA 8.6+ &nbsp;·&nbsp; Embedded Systems, Computer Architecture, Operating Systems</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="stitle">Contact</h2>
+    <p class="skills-line">
+      <a href="mailto:sumitkumar.sk.tech@gmail.com">sumitkumar.sk.tech@gmail.com</a><br/>
+      <a href="https://github.com/sk1802" target="_blank" rel="noopener">github.com/sk1802</a><br/>
+      <a href="https://www.linkedin.com/in/sumit-kumar-06b022213/" target="_blank" rel="noopener">linkedin.com/in/sumit-kumar-06b022213</a>
+    </p>
+  </section>
 </main>
 
-<footer class="py-4 mt-5">
-  <div class="container">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
-      <div>
-        <p style="margin-bottom: 0.3rem;"><strong>Sumit Kumar</strong></p>
-        <p style="margin: 0; font-size: 0.9rem;">Software Engineer · Linux Kernel · Systems Programming</p>
-      </div>
-      <div class="social-links">
-        <a href="mailto:sumitkumar.sk.tech@gmail.com" title="Email">✉</a>
-        <a href="https://github.com/sk1802" target="_blank" title="GitHub">⚙</a>
-        <a href="https://www.linkedin.com/in/sumit-kumar-06b022213/" target="_blank" title="LinkedIn">in</a>
-      </div>
-    </div>
-    <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--border);">
-    <p style="margin: 0; text-align: center; font-size: 0.85rem;">© 2026 Sumit Kumar.</p>
-  </div>
+<footer class="site-footer">
+  <span>© 2026 Sumit Kumar</span>
+  <span>Hyderabad, India — open to relocation</span>
 </footer>
 
-<script>
-  const root = document.documentElement;
-  const btn = document.getElementById("themeToggle");
+<!-- ================= TERMINAL MODE ================= -->
+<main class="terminal-wrap">
+  <div class="term-boot">sumit-kernel-portfolio v1.0 — type <span class="t-accent">help</span> to get started, or <span class="t-accent">git checkout site</span> to go back.</div>
+  <div id="termOutput"></div>
+  <div class="term-inputline">
+    <span class="prompt-seg" id="termPromptUser">sumit@kernel</span><span class="t-dim">:</span><span class="prompt-path" id="termPromptBranch">(main)</span><span class="t-dim">$</span>
+    <input id="termInput" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Terminal command input" />
+  </div>
+</main>
 
-  function setTheme(t) {
-    root.setAttribute("data-theme", t);
-    btn.textContent = t === "dark" ? "🌞" : "🌙";
-    localStorage.setItem("theme", t);
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- shared data ---------------- */
+  var DATA = {
+    about: "Linux kernel engineer building and upstreaming drivers for PCIe-connected AI accelerator hardware at Qualcomm -- endpoint drivers, DMA subsystems, MHI protocol, and SR-IOV across 24-accelerator production nodes. Three patches merged to mainline Linux.",
+    experience: [
+      { hash:"e1a9f02", title:"Software Engineer", org:"Qualcomm", dates:"Dec 2025 - Present", bullets:[
+        "Authored dmaengine_prep_batch_sg_dma(), a new DMA batch-submission API (upstream, in review)",
+        "170x reduction in DMA interrupt overhead on production AI200/AI250 silicon",
+        "PCIe endpoint driver for diagnostics/telemetry across 24-accelerator nodes",
+        "Building SR-IOV support: VF BAR mapping, IOMMU-based VF isolation"
+      ]},
+      { hash:"c88b410", title:"Associate Software Engineer", org:"Qualcomm", dates:"Jul 2024 - Nov 2025", bullets:[
+        "Fixed 3 upstream MHI bugs: transfer race condition, chained-transfer handling, reset-worker deadlock (all merged)",
+        "Debugged PCIe link training / power-state transitions across generations",
+        "Brought up a new chipset on Linux-next: kernel config, firmware integration, build pipeline"
+      ]},
+      { hash:"7d0e2a3", title:"Software Engineering Intern", org:"Qualcomm", dates:"Summer 2023", bullets:[
+        "Built an ML-based kernel crash-signature system (Random Forest + KNN) for the USB team"
+      ]}
+    ],
+    upstream: [
+      { hash:"f4a1c02", status:"Merged", title:"bus: mhi: host: Fix read pointer race condition", desc:"Atomic updates to prevent stale-data reads during concurrent channel transfers.", url:"https://lore.kernel.org/mhi/20250409-rp_fix-v1-1-8cf1fa22ed28@quicinc.com/" },
+      { hash:"9b3e711", status:"Merged", title:"bus: mhi: ep: Fix chained transfer handling", desc:"Corrected descriptor chaining and completion propagation for multi-segment transfers.", url:"https://lore.kernel.org/mhi/20250910-final_chained-v3-1-ec77c9d88ace@oss.qualcomm.com/" },
+      { hash:"2c7fa88", status:"Merged", title:"bus: mhi: host: Fix reset worker deadlock", desc:"Resolved a locking dependency in the MHI endpoint reset path.", url:"https://lore.kernel.org/mhi/20260203-reset_worker_deadlock-v1-0-7ed889b5bf19@oss.qualcomm.com/" },
+      { hash:"d05e9f1", status:"In Review", title:"dmaengine: Add multi-scatter-gather DMA support", desc:"Batched SG DMA API -- the core of the 170x interrupt overhead reduction.", url:"https://lore.kernel.org/mhi/20260313-dma_multi_sg-v1-0-8fabb0d1a759@oss.qualcomm.com/" },
+      { hash:"a61b3dd", status:"In Review", title:"PCI: qcom: Add DT support for multi-port controllers", desc:"Device-tree parsing for independent multi-port Root Port configuration.", url:"https://lore.kernel.org/linux-pci/20260105-dt-parser-v1-0-b11c63cb5e2c@oss.qualcomm.com/" },
+      { hash:"6f2d0ce", status:"In Review", title:"bus: mhi: Add loopback driver for host/device testing", desc:"Self-testing of the full MHI stack without hardware dependencies.", url:"https://lore.kernel.org/mhi/20251104-loopback_mhi-v2-0-727a3fd9aa74@oss.qualcomm.com/" }
+    ],
+    projects: [
+      { file:"software-civilisation-atlas.md", name:"Software Civilisation Atlas", desc:"Maps GitHub repository similarity using semantic embeddings and dependency profiles.", tech:"JavaScript", url:"https://sk1802.github.io/software_civilisation_atlas/" },
+      { file:"biodata-explorer.md", name:"BioData Explorer", desc:"Biomedical data-visualization tool -- lazy-loaded per study, cross-study filtering via REST.", tech:"Flask", url:null },
+      { file:"msa-toolbox.md", name:"MSA-Toolbox", desc:"Open-source framework for simulating model-extraction attacks on hosted ML APIs.", tech:"Python, PyTorch", url:"https://pypi.org/project/msa-toolbox/" },
+      { file:"ifhp.md", name:"Federated Health Platform", desc:"Maintainer of a production federated-learning platform with model zoo and dashboards.", tech:"MERN, PyTorch, FastAPI", url:"https://federatedhealthplatform.tavlab.iiitd.edu.in/home" },
+      { file:"fms-iiitd.md", name:"Facility Management System", desc:"Production backend for campus facility requisition/asset tracking, 5,000+ daily users.", tech:"Django, PostgreSQL", url:"https://fms.fh.iiitd.edu.in/" },
+      { file:"riscv-sim.md", name:"RISC-V Assembler & Simulator", desc:"Cycle-accurate assembler and simulator for the RISC-V ISA, built from scratch.", tech:"C++", url:null }
+    ],
+    skills: [
+      "Kernel & Drivers: Linux internals, PCIe endpoint/RC drivers, DMA engine (dmaengine), MHI protocol, IRQ handling, device tree, IOMMU/SMMU",
+      "PCIe / DMA: link training, TLP/DLLP, BAR mechanics, MSI/MSI-X, DesignWare eDMA, linked-list & scatter-gather DMA, SR-IOV",
+      "Debugging: ftrace, gdb, KGDB, kdump, perf, assembly-level profiling, syzkaller, KASAN",
+      "Languages: C, C++, Python, Bash, Assembly (ARM/x86/RISC-V)",
+      "Workflow: Git, Yocto/BitBake, LKML patch review (lore, patchwork, git-send-email)"
+    ],
+    education: "B.Tech, Electronics & Communication Engineering -- IIIT Delhi (2020-2024), CGPA 8.6+",
+    contact: { email:"sumitkumar.sk.tech@gmail.com", github:"https://github.com/sk1802", linkedin:"https://www.linkedin.com/in/sumit-kumar-06b022213/" }
+  };
+
+  var BRANCHES = ["main","about-me","experience","projects","upstream","contact"];
+
+  /* ---------------- site chrome: theme + mode ---------------- */
+  var htmlEl = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var termToggleBtn = document.getElementById("termToggleBtn");
+
+  function applyTheme(t){
+    htmlEl.setAttribute("data-theme", t);
+    localStorage.setItem("sk_theme", t);
+    themeBtn.textContent = t === "dark" ? "◑" : "◐";
+  }
+  var savedTheme = localStorage.getItem("sk_theme");
+  if(!savedTheme){
+    savedTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  applyTheme(savedTheme);
+  themeBtn.addEventListener("click", function(){
+    applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  function applyMode(m){
+    htmlEl.setAttribute("data-mode", m);
+    localStorage.setItem("sk_mode", m);
+    if(m === "terminal"){
+      termToggleBtn.textContent = "git checkout site";
+      setTimeout(function(){ document.getElementById("termInput").focus(); }, 50);
+    } else {
+      termToggleBtn.textContent = "git checkout terminal";
+    }
+  }
+  termToggleBtn.addEventListener("click", function(){
+    applyMode(htmlEl.getAttribute("data-mode") === "terminal" ? "site" : "terminal");
+  });
+  var savedMode = localStorage.getItem("sk_mode") || "site";
+  applyMode(savedMode);
+
+  /* ---------------- terminal ---------------- */
+  var out = document.getElementById("termOutput");
+  var input = document.getElementById("termInput");
+  var promptBranch = document.getElementById("termPromptBranch");
+  var currentBranch = "main";
+  var history = [];
+  var histIdx = -1;
+
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function println(html){
+    var d = document.createElement("div");
+    d.className = "t-line";
+    d.innerHTML = html;
+    out.appendChild(d);
+  }
+  function printCommandEcho(cmd){
+    println('<span class="t-cmd"><span class="prompt-seg">sumit@kernel</span><span class="t-dim">:</span><span class="prompt-path">(' + esc(currentBranch) + ')</span><span class="t-dim">$</span> ' + esc(cmd) + '</span>');
+  }
+  function scrollBottom(){ window.scrollTo(0, document.body.scrollHeight); }
+
+  function branchList(){
+    var lines = BRANCHES.map(function(b){
+      return (b === currentBranch ? '<span class="t-green">* ' + b + '</span>' : '  ' + b);
+    });
+    return lines.join("\n");
   }
 
-  const saved = localStorage.getItem("theme");
-  if (saved) setTheme(saved);
-  else if (matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark");
+  function branchContent(b){
+    if(b === "main"){
+      return DATA.about + "\n\n" + '<span class="t-dim">branches: about-me, experience, projects, upstream, contact</span>';
+    }
+    if(b === "about-me"){
+      return DATA.about + "\n\n" + esc(DATA.education);
+    }
+    if(b === "experience"){
+      return DATA.experience.map(function(e){
+        return '<span class="t-bold">' + esc(e.title) + '</span> -- ' + esc(e.org) + '  <span class="t-dim">(' + esc(e.dates) + ')</span>\n' +
+          e.bullets.map(function(b){ return '  - ' + esc(b); }).join("\n");
+      }).join("\n\n");
+    }
+    if(b === "projects"){
+      return DATA.projects.map(function(p){
+        var link = p.url ? '  <a class="tlink" href="'+p.url+'" target="_blank" rel="noopener">'+p.url+'</a>' : '';
+        return '<span class="t-bold">' + esc(p.name) + '</span>  <span class="t-dim">['+esc(p.tech)+']</span>\n  ' + esc(p.desc) + link;
+      }).join("\n\n");
+    }
+    if(b === "upstream"){
+      return DATA.upstream.map(function(u){
+        var badge = u.status === "Merged" ? '<span class="t-green">[merged]</span>' : '<span class="t-accent">[in review]</span>';
+        return badge + ' <a class="tlink" href="'+u.url+'" target="_blank" rel="noopener">' + esc(u.title) + '</a>\n  ' + esc(u.desc);
+      }).join("\n\n");
+    }
+    if(b === "contact"){
+      return 'email   ' + '<a class="tlink" href="mailto:'+DATA.contact.email+'">'+DATA.contact.email+'</a>\n' +
+             'github  ' + '<a class="tlink" href="'+DATA.contact.github+'" target="_blank" rel="noopener">'+DATA.contact.github+'</a>\n' +
+             'linkedin ' + '<a class="tlink" href="'+DATA.contact.linkedin+'" target="_blank" rel="noopener">'+DATA.contact.linkedin+'</a>';
+    }
+    return "";
+  }
 
-  btn.onclick = () =>
-    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  function lsFor(b){
+    if(b === "main") return "README.md  about-me/  experience/  projects/  upstream/  contact/";
+    if(b === "projects") return DATA.projects.map(function(p){return p.file;}).join("  ");
+    if(b === "upstream") return DATA.upstream.map(function(u){return u.hash + ".patch";}).join("  ");
+    if(b === "experience") return DATA.experience.map(function(e){return e.hash + ".log";}).join("  ");
+    if(b === "about-me") return "README.md";
+    if(b === "contact") return "contact.txt";
+    return "";
+  }
 
-  // Navigation toggle functionality
-  const navToggle = document.getElementById("navToggle");
-  const navMenu = document.getElementById("navMenu");
-  const navLinks = document.querySelectorAll(".nav-link");
+  function allCommits(){
+    var list = DATA.experience.map(function(e){
+      return { hash:e.hash, subject: e.title + " @ " + e.org, date:e.dates.split(" - ")[0], detail: e.bullets };
+    }).concat(DATA.upstream.map(function(u){
+      return { hash:u.hash, subject: u.title, date: u.status, detail: [u.desc] };
+    }));
+    return list;
+  }
 
-  navToggle.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-  });
+  function gitLog(oneline){
+    var commits = allCommits();
+    return commits.map(function(c){
+      if(oneline) return '<span class="t-accent">' + c.hash + '</span> ' + esc(c.subject);
+      return '<span class="t-accent">commit ' + c.hash + '</span>\n' +
+             'Author: Sumit Kumar &lt;sumitkumar.sk.tech@gmail.com&gt;\n' +
+             'Date:   ' + esc(c.date) + '\n\n' +
+             '    ' + esc(c.subject);
+    }).join(oneline ? "\n" : "\n\n");
+  }
 
-  navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-      navMenu.classList.remove("active");
-    });
-  });
+  function gitShow(ref){
+    var commits = allCommits();
+    var c = commits.filter(function(x){ return x.hash.indexOf(ref) === 0; })[0];
+    if(!c) return null;
+    return '<span class="t-accent">commit ' + c.hash + '</span>\n' +
+           'Author: Sumit Kumar &lt;sumitkumar.sk.tech@gmail.com&gt;\n' +
+           'Date:   ' + esc(c.date) + '\n\n' +
+           '    ' + esc(c.subject) + '\n\n' +
+           c.detail.map(function(d){ return '<span class="t-green">+</span> ' + esc(d); }).join("\n");
+  }
 
-  // Smooth scroll behavior
-  document.documentElement.style.scrollBehavior = "smooth";
+  var HELP = [
+    "available commands:",
+    "  help                 show this message",
+    "  whoami               who is this",
+    "  git status           show current branch",
+    "  git branch           list branches",
+    "  git checkout <name>  switch branch (about-me, experience, projects, upstream, contact, main)",
+    "  git log              full commit history",
+    "  git log --oneline    compact commit history",
+    "  git show <hash>      show a specific commit",
+    "  ls                   list files on current branch",
+    "  cat <file>           print a file",
+    "  clear                clear the screen",
+    "  git checkout site    (or the navbar button) go back to the normal site"
+  ].join("\n");
 
-  // Active link indicator on scroll
-  window.addEventListener("scroll", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const scrollPosition = window.scrollY + 100;
+  function runCommand(raw){
+    var cmd = raw.trim();
+    if(cmd === "") return "";
+    var parts = cmd.split(/\s+/);
+    var base = parts[0];
 
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const sectionId = section.getAttribute("id");
+    if(base === "help") return HELP;
+    if(base === "whoami") return "sumit -- linux kernel engineer, qualcomm";
+    if(base === "clear"){ out.innerHTML = ""; return null; }
 
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        navLinks.forEach(link => link.classList.remove("active"));
-        const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
-        if (activeLink) activeLink.classList.add("active");
+    if(base === "ls") return lsFor(currentBranch) || '<span class="t-dim">(empty)</span>';
+
+    if(base === "cat"){
+      var file = parts[1];
+      if(!file) return '<span class="t-err">usage: cat &lt;file&gt;</span>';
+      if(currentBranch === "main" && file === "README.md") return branchContent("main");
+      if(currentBranch === "about-me" && file === "README.md") return branchContent("about-me");
+      if(currentBranch === "contact" && file === "contact.txt") return branchContent("contact");
+      var proj = DATA.projects.filter(function(p){ return p.file === file; })[0];
+      if(proj) return '<span class="t-bold">'+esc(proj.name)+'</span>\n' + esc(proj.desc) + (proj.url ? '\n<a class="tlink" href="'+proj.url+'" target="_blank" rel="noopener">'+proj.url+'</a>' : '');
+      var up = DATA.upstream.filter(function(u){ return (u.hash + ".patch") === file; })[0];
+      if(up) return gitShow(up.hash);
+      var exp = DATA.experience.filter(function(e){ return (e.hash + ".log") === file; })[0];
+      if(exp) return gitShow(exp.hash);
+      return '<span class="t-err">cat: ' + esc(file) + ': No such file</span>';
+    }
+
+    if(base === "git"){
+      var sub = parts[1];
+      if(sub === "status"){
+        return "On branch " + currentBranch + "\nnothing to commit, working tree clean\n" +
+          '<span class="t-dim">(use "git checkout &lt;branch&gt;" to view: about-me, experience, projects, upstream, contact)</span>';
       }
-    });
-  });
-</script>
+      if(sub === "branch") return branchList();
+      if(sub === "checkout"){
+        var name = parts[2];
+        if(!name) return '<span class="t-err">usage: git checkout &lt;branch&gt;</span>';
+        if(name === "site" || name === "web"){
+          applyMode("site");
+          return '<span class="t-green">Switching to site view...</span>';
+        }
+        if(BRANCHES.indexOf(name) === -1){
+          return '<span class="t-err">error: pathspec \'' + esc(name) + '\' did not match any branch</span>';
+        }
+        currentBranch = name;
+        promptBranch.textContent = "(" + name + ")";
+        return '<span class="t-green">Switched to branch \'' + esc(name) + '\'</span>\n\n' + branchContent(name);
+      }
+      if(sub === "log"){
+        if(parts[2] === "--oneline") return gitLog(true);
+        return gitLog(false);
+      }
+      if(sub === "show"){
+        var ref = parts[2];
+        if(!ref) return '<span class="t-err">usage: git show &lt;hash&gt;</span>';
+        var res = gitShow(ref);
+        return res || '<span class="t-err">fatal: bad object ' + esc(ref) + '</span>';
+      }
+      return '<span class="t-err">git: \'' + esc(sub || "") + '\' is not a git command. See \'help\'.</span>';
+    }
 
+    return '<span class="t-err">command not found: ' + esc(base) + '</span> <span class="t-dim">(try \'help\')</span>';
+  }
+
+  input.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+      var val = input.value;
+      printCommandEcho(val);
+      history.push(val); histIdx = history.length;
+      var result = runCommand(val);
+      if(result !== null && result !== undefined && result !== "") println(result);
+      input.value = "";
+      scrollBottom();
+    } else if(e.key === "ArrowUp"){
+      if(histIdx > 0){ histIdx--; input.value = history[histIdx]; setTimeout(function(){ input.setSelectionRange(input.value.length, input.value.length); },0); }
+      e.preventDefault();
+    } else if(e.key === "ArrowDown"){
+      if(histIdx < history.length - 1){ histIdx++; input.value = history[histIdx]; }
+      else { histIdx = history.length; input.value = ""; }
+      e.preventDefault();
+    }
+  });
+
+  document.querySelector(".terminal-wrap").addEventListener("click", function(){ input.focus(); });
+
+})();
+</script>
 </body>
 </html>
